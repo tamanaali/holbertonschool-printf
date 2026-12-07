@@ -29,7 +29,7 @@ int _printf(const char *format, ...)
 			count++;
 			i = i + 2;
 		}
-
+		
 		else if (format[i] == '%' && format[i + 1] == 's')
 		{
 			str = va_arg(args, char *);
@@ -56,16 +56,23 @@ int _printf(const char *format, ...)
 			count++;
 			i = i + 2;
 		}
-
+		
 		else
 		{
-			write(1, &format[i], 1);
-			count++;
-			i++;
+			if (format[i] == '%')
+			{
+				i = i + 2;
+			}
+			else
+			{
+				write(1, &format[i], 1);
+				count++;
+				i++;
+			}
+		
 		}
 	}
-
-	va_end(args);
-	
-	return (count);
+		va_end(args);
+		
+		return (count);
 }
