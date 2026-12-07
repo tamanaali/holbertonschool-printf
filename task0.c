@@ -59,20 +59,13 @@ int _printf(const char *format, ...)
 		
 		else
 		{
-			if (format[i] == '%')
-			{
-				i = i + 2;
-			}
-			else
-			{
-				write(1, &format[i], 1);
-				count++;
-				i++;
-			}
-		
+			write(1, &format[i], 1);
+			count++;
+			i++;
 		}
 	}
-		va_end(args);
-		
-		return (count);
+	
+	va_end(args);
+	
+	return (count);
 }
