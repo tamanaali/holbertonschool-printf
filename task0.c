@@ -52,9 +52,15 @@ int _printf(const char *format, ...)
 
 		else if (format[i] == '%' && format[i + 1] == '%')
 		{
+
 			write(1, "%", 1);
 			count++;
 			i = i + 2;
+		}
+		
+		else if (format[i] == '%' && format[i + 1] == '\0')
+		{
+			break;
 		}
 		
 		else
